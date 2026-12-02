@@ -254,6 +254,37 @@ const data = {
       rating: "",
       rating_count: "",
       rating_source: ""
+    },
+    {
+      // ===== URL/識別 =====（道頓堀東通ビル3F。1Fバーガー・2Fラーメンと同じ slug）
+      //   準備中（Notion「店舗&GB」道頓堀東通3Fステーキ / GB状態: 準備中）
+      //   ★ 住所 2026-11-27・電話 2026-12-02 確定。地図（GB開設後）・営業時間・最寄り駅・階数は確定待ち（下の TODO）。
+      region: "osaka",
+      slug: "dotonbori-higashidori",
+      // ===== 店名 =====（Notion の GB店名そのまま）
+      name_full_en: "Dotonbori Kobe Beef Wagyu Steak Halal Restaurant 大阪美食",
+      name_cn: "",
+      hero_place: "Osaka's Dotonbori",
+      // ===== 立地 =====
+      city: "Dotonbori, Osaka",
+      station_en: "Namba Station",   // TODO: 要確認
+      address_en: "1-3-1 Dotonbori, Chuo-ku, Osaka",   // TODO: 階数が決まったら先頭に "3F, " を追加
+      address_postal: "542-0071",
+      // ===== 連絡先 =====
+      tel_display: "080-8004-0159",
+      tel_raw: "+818080040159",
+      // ===== 営業 =====
+      hours: "11:00 – 23:00",        // TODO: 要確認（仮で他店と同じ時間）
+      hours_note: "Open Daily",
+      // ===== 予約・地図 =====（TableCheck未開設 → 電話案内 / GB未開設 → 地図非表示）
+      reserve_system: "tablecheck",  // "tablecheck" | "form"
+      tablecheck_url: "",            // 空 → 予約ボタンを電話案内に
+      maps_link: "",
+      maps_embed: "",
+      // ===== 評価 =====（GB未開設のため口コミ非表示）
+      rating: "",
+      rating_count: "",
+      rating_source: ""
     }
   ]
 };
