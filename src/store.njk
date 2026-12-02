@@ -226,11 +226,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="tri-overlay"></div>
       </div>
       <div class="tri-col">
-        {# 店舗別の内観画像が無い場合は /assets/kobe01.jpg にフォールバック（1枚のみ静止表示） #}
+        {# 店舗別の内観画像が無い場合は 和牛バーガー（/assets/ginzatsukiji/hero-burger-poster.jpg）にフォールバック（1枚のみ静止表示）。KOBE BEEF の写真は使わない #}
         <div class="hero-slideshow">
           <img class="hero-slide"
                src="/assets/{{ store.slug }}/hero-1.jpg"
-               onerror="this.onerror=null; this.src='/assets/kobe01.jpg';"
+               onerror="this.onerror=null; this.src='/assets/ginzatsukiji/hero-burger-poster.jpg';"
                alt="{{ store.name_full_en }} Wagyu Steak &amp; Burger" />
           <img class="hero-slide"
                src="/assets/{{ store.slug }}/hero-2.jpg"
