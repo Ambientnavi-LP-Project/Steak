@@ -9,6 +9,36 @@
       "source": "/",
       "destination": "/tokyo/ginzatsukiji/",
       "permanent": false
+    },
+    {
+      "source": "/tokyo/shinokubo",
+      "destination": "https://halal-food-wagyu.com/tokyo/gots-shinjuku-higashiguchi-burger/",
+      "permanent": true
+    },
+    {
+      "source": "/tokyo/shinokubo/",
+      "destination": "https://halal-food-wagyu.com/tokyo/gots-shinjuku-higashiguchi-burger/",
+      "permanent": true
+    },
+    {
+      "source": "/kyoto/kinkakuji",
+      "destination": "/kyoto/nishikiichiba/",
+      "permanent": true
+    },
+    {
+      "source": "/kyoto/kinkakuji/",
+      "destination": "/kyoto/nishikiichiba/",
+      "permanent": true
+    },
+    {
+      "source": "/kyoto/gion",
+      "destination": "/kyoto/nishikiichiba/",
+      "permanent": true
+    },
+    {
+      "source": "/kyoto/gion/",
+      "destination": "/kyoto/nishikiichiba/",
+      "permanent": true
     }
   ],
   "headers": [
