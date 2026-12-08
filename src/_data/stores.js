@@ -89,28 +89,6 @@ const data = {
       rating_source: "Google Review"
     },
     {
-      region: "tokyo",
-      slug: "shinokubo",
-      name_full_en: "Wagyu Steak Burger Halal Kobe Beef Vegan Gluten Free Kabuki Restaurant 和牛餐厅",
-      name_cn: "",
-      hero_place: "Tokyo's Shin-Okubo",
-      city: "Shin-Okubo, Tokyo",
-      station_en: "Shin-Okubo Station",
-      address_en: "1F, 1-1-28 Hyakunincho, Shinjuku-ku, Tokyo",
-      address_postal: "169-0073",
-      tel_display: "090-2265-7102",
-      tel_raw: "+819022657102",
-      hours: "11:00 – 1:00",
-      hours_note: "Open Daily",
-      reserve_system: "tablecheck",  // "tablecheck" | "form"
-      tablecheck_url: "",
-      maps_link: "https://maps.app.goo.gl/Cs2KYxwjL2ScCbga6",
-      maps_embed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d930.2740956358768!2d139.7020532!3d35.698213!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188d0a84c996ff%3A0xa473959440d7db81!2zV2FneXUgU3RlYWsgJiBIYW1idXJnZXIgUGl6emEgKEhhbGFsIFZlZ2FuIEdsdXRlbiBGcmVlKSBLYWJ1a2kgU2hpbiBPa3VibyBSZXN0YXVyYW50IOaWsOWuvyDlkozniZsg5ouJ6Z2iIOmkkOWOhQ!5e0!3m2!1sja!2sjp!4v1784012090545!5m2!1sja!2sjp",
-      rating: "4.9",
-      rating_count: "1,273",
-      rating_source: "Google Review"
-    },
-    {
       // ===== URL/識別 =====
       region: "kyoto",
       slug: "nishikiichiba",
@@ -134,35 +112,6 @@ const data = {
       tablecheck_url: "",          // 空 → 予約ボタンを電話案内に
       maps_link: "https://maps.app.goo.gl/P9zBmezUUi5SiUpWA",
       maps_embed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1634.0308294847378!2d135.76445240962144!3d35.005161609978494!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x600109e5d4afdd35%3A0x2448159ac7230263!2zSGFsYWwgV2FneXUgS29iZSBCZWVmIFN0ZWFrIE5pc2hpa2kgTWFya2V0IEthd2FyYW1hY2hpIEZvb2QgUmVzdGF1cmFudCDnpZ7miLfniZvogonppJDljoU!5e0!3m2!1sja!2sjp!4v1788767440584!5m2!1sja!2sjp",
-      // ===== 評価 =====（口コミ非表示）
-      rating: "",
-      rating_count: "",
-      rating_source: ""
-    },
-    {
-      // ===== URL/識別 =====
-      region: "kyoto",
-      slug: "kinkakuji",
-      // ===== 店名 =====
-      name_full_en: "Wagyu Steak Hamburger Halal Kobe Beef Vegan 京都美食 Kinkakuji Temple Restaurant",
-      name_cn: "",
-      hero_place: "Kyoto's Kinkakuji",
-      // ===== 立地 =====
-      city: "Kinkakuji, Kyoto",
-      station_en: "Kitano-Hakubaicho Station",
-      address_en: "13 Kinugasa Somoncho, Kita-ku, Kyoto",
-      address_postal: "603-8363",
-      // ===== 連絡先 =====
-      tel_display: "090-8581-3183",
-      tel_raw: "+819085813183",
-      // ===== 営業 =====
-      hours: "9:00 – 21:00",
-      hours_note: "Open Daily",
-      // ===== 予約・地図 =====（予約は電話案内・地図は非表示）
-      reserve_system: "tablecheck",  // "tablecheck" | "form"
-      tablecheck_url: "",
-      maps_link: "https://maps.app.goo.gl/qNV9YuLxYKefheMPA",
-      maps_embed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1633.394744235747!2d135.72918843078668!3d35.03699592022091!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x600107aff1c4952f%3A0x9d293197be795beb!2sWagyu%20Steak%20Hamburger%20Halal%20Kobe%20Beef%20Vegan%20%E4%BA%AC%E9%83%BD%E7%BE%8E%E9%A3%9F%20Kinkakuji%20Temple%20Restaurant!5e0!3m2!1sja!2sjp!4v1788768883901!5m2!1sja!2sjp",
       // ===== 評価 =====（口コミ非表示）
       rating: "",
       rating_count: "",
@@ -222,35 +171,6 @@ const data = {
       maps_link: "https://maps.app.goo.gl/4hxJ6Dy3JKbq6ebw5",
       maps_embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d817.1202245157835!2d135.77621095196218!3d34.994665196691464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001091e4b418d35%3A0x4392d2892cf5b20f!2zR29qb3pha2EgS29iZSBCZWVmIFdhZ3l1IFN0ZWFrIEhhbGFsIFJlc3RhdXJhbnQg5Lqs6YO9576O6aOf!5e0!3m2!1sja!2sjp!4v1790660776314!5m2!1sja!2sjp",
       // ===== 評価 =====（GB未開設のため口コミ非表示）
-      rating: "",
-      rating_count: "",
-      rating_source: ""
-    },
-    {
-      // ===== URL/識別 =====（旧 omakase 祇園店（wagyu）の業態変更。住所・電話・地図は同じ）
-      region: "kyoto",
-      slug: "gion",
-      // ===== 店名 =====
-      name_full_en: "Wagyu Steak Kobe Beef 京都美食 Halal Gion Restaurant",
-      name_cn: "",
-      hero_place: "Kyoto's Gion",
-      // ===== 立地 =====
-      city: "Gion, Kyoto",
-      station_en: "Gion-Shijo Station",
-      address_en: "135 Tominaga-cho, Higashiyama-ku, Kyoto",
-      address_postal: "605-0078",
-      // ===== 連絡先 =====
-      tel_display: "070-3527-8163",
-      tel_raw: "+817035278163",
-      // ===== 営業 =====
-      hours: "11:00 – 23:00",
-      hours_note: "Open Daily",
-      // ===== 予約・地図 =====（TableCheckは omakase 祇園店と共用）
-      reserve_system: "tablecheck",  // "tablecheck" | "form"
-      tablecheck_url: "",
-      maps_link: "https://maps.app.goo.gl/TbMo3qDpCAJdZxQ28",
-      maps_embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1633.39!2d135.7737978!3d35.0043878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x600109a786ed6fa1%3A0xab65ce235f13f050!2sWagyu%20Steak%20Kobe%20Beef%20%E4%BA%AC%E9%83%BD%E7%BE%8E%E9%A3%9F%20Halal%20Gion%20Restaurant!5e0!3m2!1sja!2sjp!4v1789603200000!5m2!1sja!2sjp",
-      // ===== 評価 =====（口コミ非表示）
       rating: "",
       rating_count: "",
       rating_source: ""
