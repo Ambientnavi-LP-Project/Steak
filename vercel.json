@@ -12,12 +12,12 @@
     },
     {
       "source": "/tokyo/shinokubo",
-      "destination": "https://halal-food-wagyu.com/tokyo/kabukicho/",
+      "destination": "https://halal-food-wagyu.com/tokyo/gots-shinjuku-higashiguchi-burger/",
       "permanent": true
     },
     {
       "source": "/tokyo/shinokubo/",
-      "destination": "https://halal-food-wagyu.com/tokyo/kabukicho/",
+      "destination": "https://halal-food-wagyu.com/tokyo/gots-shinjuku-higashiguchi-burger/",
       "permanent": true
     },
     {
