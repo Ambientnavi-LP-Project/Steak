@@ -207,7 +207,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-  <section class="hero" id="hero">
+  <section data-section="hero" class="hero" id="hero">
     <div class="triptych" aria-hidden="false">
       <div class="tri-col">
         <video autoplay muted loop playsinline preload="auto" poster="/assets/ginzatsukiji/hero-burger-poster.jpg">
@@ -267,7 +267,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <section class="about">
+  <section data-section="about" class="about">
     <div class="wrap">
       <div class="niche">
         <img src="/assets/brand/logo-wagyu-black.png" alt="和牛" />
@@ -279,7 +279,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <section class="menu">
+  <section data-section="menu" class="menu">
     <div class="wrap">
       <h2>Choose your Wagyu experience</h2>
       <div class="dishes">
@@ -290,7 +290,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <section class="space">
+  <section data-section="space" class="space">
     <div class="wrap">
       <h2>Inside the restaurant</h2>
       <div class="gallery">
@@ -302,7 +302,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   {% if store.rating %}
-  <section class="rating">
+  <section data-section="reviews" class="rating">
     <div class="wrap">
       <div class="score notranslate" translate="no">{{ store.rating }}</div>
       <div><div class="stars" aria-hidden="true">★★★★★</div><p>Rated {{ store.rating }} / 5.0 on {{ store.rating_source }}</p></div>
@@ -311,7 +311,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   {% endif %}
 
   <template data-hidden="5thgen">{# hidden:5thgen — 「5代目」表記・ストーリーを一旦非表示。このタグを外すと再表示 #}
-  <section class="story">
+  <section data-section="story" class="story">
     <div class="wrap">
       <div class="story-head">
         <img src="/assets/brand/icon-cow.png" alt="" />
@@ -323,7 +323,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
   </template>
 
-  <section class="visit">
+  <section data-section="visit" class="visit">
     <div class="wrap visit-in">
       <div>
         <h2>We're waiting for you in {{ store.city }}</h2>
@@ -349,7 +349,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     {% elif store.tel_raw %}<a class="dock-rsv" href="tel:{{ store.tel_raw }}" data-ga-event="tel_click" data-ga-location="dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.8h3l1.5 4-2 1.3a11 11 0 0 0 5.8 5.8l1.3-2 4 1.5v3a1.8 1.8 0 0 1-1.9 1.8A16.4 16.4 0 0 1 4.8 5.7a1.8 1.8 0 0 1 1.8-1.9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Call</span></a>{% endif %}
   </nav>
 
-  <footer>
+  <footer data-section="footer">
     <img src="/assets/brand/logo-wagyu-badge.png" alt="和牛" />
     <p>{{ store.name_cn or store.city }}<template data-hidden="1962"> ・ Est. 1962</template></p>
   </footer>
@@ -435,6 +435,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       channel: 'default'
     });
   }, true);
+</script>
+<script>
+/* === セクション到達計測（どこまで読まれたか）===
+   data-section を持つ要素が画面に入ったら、1ページ表示につき1回だけ送る。
+   - GA4: dataLayer に event "section_view" / event_label=セクション名
+     （店舗・業態などは head で dataLayer に積んだ値が GTM 側でそのまま使われる）
+   - Clarity: カスタムイベント "section_<名前>"（録画・ヒートマップの絞り込み用） */
+(function () {
+  function init() {
+    if (!('IntersectionObserver' in window)) return;
+    window.dataLayer = window.dataLayer || [];
+    var seen = {};
+    function onSeen(entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var name = en.target.getAttribute('data-section');
+        if (!name || seen[name]) return;
+        seen[name] = true;
+        if (en.target._secObs) en.target._secObs.unobserve(en.target);
+        window.dataLayer.push({ event: 'section_view', event_label: name });
+        if (typeof window.clarity === 'function') { try { window.clarity('event', 'section_' + name); } catch (e) {} }
+      });
+    }
+    /* 通常セクション：上端が画面の上70%に入った時点で到達（縦長セクションでも発火する） */
+    var io = new IntersectionObserver(onSeen, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
+    /* フッター：ページ最下部で上70%まで上がらないため、少しでも見えたら到達 */
+    var ioEnd = new IntersectionObserver(onSeen, { threshold: 0 });
+    document.querySelectorAll('[data-section]').forEach(function (el) {
+      if (el.tagName === 'FOOTER') { el._secObs = ioEnd; ioEnd.observe(el); }
+      else if (el.offsetParent !== null || getComputedStyle(el).position === 'fixed') { el._secObs = io; io.observe(el); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 </script>
 {% include "partials/acq-forward.njk" %}
 </body>
