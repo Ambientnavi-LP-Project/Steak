@@ -36,7 +36,7 @@ const data = {
       hours_note: "Open Daily",
       // ===== 予約・地図 =====
       reserve_system: "tablecheck",  // "tablecheck" | "form"
-      tablecheck_url: "https://www.tablecheck.com/en/halal-steak-ginzatsukiji-5w-tokyo/reserve/message",
+      tablecheck_url: "https://www.tablecheck.com/en/wagyu-burger-ginzatsukiji/reserve/message",
       maps_link: "https://maps.app.goo.gl/7NtBgFuTmbDSjf2r8",
       maps_embed: "",              // 未設定 → 埋め込み地図は非表示
       // ===== 評価 =====
