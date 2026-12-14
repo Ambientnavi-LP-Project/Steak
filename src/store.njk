@@ -227,15 +227,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="tri-col">
         {# 店舗別の内観画像が無い場合は ステーキ丼の写真（/assets/wagyu-steak-rice-bowl.jpg）にフォールバック（1枚のみ静止表示）。ステーキLPなのでバーガー・KOBE BEEF の写真は使わない #}
+        {# ビルド時にファイルの有無を確認し、無い写真は出力しない（以前は onerror で差し替えていたため 404 が出ていた） #}
+        {% set hero1 = (store.slug + "/hero-1.jpg") | assetExists %}
+        {% set hero2 = (store.slug + "/hero-2.jpg") | assetExists %}
         <div class="hero-slideshow">
-          <img class="hero-slide"
-               src="/assets/{{ store.slug }}/hero-1.jpg"
-               onerror="this.onerror=null; this.src='/assets/wagyu-steak-rice-bowl.jpg';"
-               alt="{{ store.name_full_en }} Wagyu Steak &amp; Burger" />
-          <img class="hero-slide"
-               src="/assets/{{ store.slug }}/hero-2.jpg"
-               onerror="this.remove();"
-               alt="{{ store.name_full_en }} signature menu" />
+          {% if hero1 %}
+          <img class="hero-slide" src="/assets/{{ store.slug }}/hero-1.jpg" alt="{{ store.name_full_en }} Wagyu Steak &amp; Burger" />
+          {% else %}
+          <img class="hero-slide" src="/assets/wagyu-steak-rice-bowl.jpg" alt="{{ store.name_full_en }} Wagyu Steak &amp; Burger" />
+          {% endif %}
+          {% if hero2 %}
+          <img class="hero-slide" src="/assets/{{ store.slug }}/hero-2.jpg" alt="{{ store.name_full_en }} signature menu" />
+          {% endif %}
         </div>
         <div class="tri-overlay"></div>
       </div>
@@ -399,7 +402,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <div class="review-carousel reveal" style="padding:0 20px;">
+    <div class="review-carousel reveal" style="padding:0 20px; margin:0;">
       <img src="/assets/review_4102.jpg" alt="Google review" loading="lazy" />
       <img src="/assets/review_4107.jpg" alt="Google review" loading="lazy" />
       <img src="/assets/review_4108.jpg" alt="Google review" loading="lazy" />
