@@ -199,7 +199,7 @@ const data = {
       // ===== 予約・地図 =====（TableCheck未開設 → 電話案内 / GB未開設 → 地図非表示）
       reserve_system: "tablecheck",  // "tablecheck" | "form"
       tablecheck_url: "",            // 空 → 予約ボタンを電話案内に
-      maps_link: "",
+      maps_link: "https://maps.google.com/maps?cid=1796543037297429806",   // GB（Googleマップ）の店舗ページ。12/21追加
       maps_embed: "",
       // ===== 評価 =====（GB未開設のため口コミ非表示）
       rating: "",
